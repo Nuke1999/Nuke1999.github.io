@@ -1,0 +1,18 @@
+Extension: Dynamic Progressive Rainbow Stroke Gradients & Glow Rendering
+
+Overview:
+This extension upgrades the Animator's canvas renderer from static single-color line segments to dynamic, distance-driven rainbow gradients. As each individual Path animates across its [start, end] time window, its hue shifts continuously along the color spectrum based on its drawn arc length—meaning every line cycles through the rainbow as it grows longer. Users can customize the gradient's behavior in real time via interactive controls.
+
+Technical Architecture & Implementation:
+
+Arc-Length Rainbow Rendering (src/canvas.mjs & src/render.gleam): Modify the canvas rendering loop so that instead of drawing each RenderPath with a single uniform ctx.strokeStyle, each visible segment along the animated prefix computes its cumulative distance from the path's starting point and maps that distance to an HSL hue (hsl(hue, 100%, 55%)). As the path grows each frame, its tip advances smoothly around the color wheel while earlier segments retain their gradient progression.
+
+Interactive Gradient Controls (src/app.gleam & animator.css): Add controls to the bottom panel while keeping all existing element IDs, data-test-id attributes, Point/Line/Path types, and public function signatures completely unchanged:
+
+Rainbow Mode Toggle: Switch between standard palette colors and dynamic length-based rainbow gradients.
+
+Rainbow Cycle Rate Slider: Adjust how rapidly the hue rotates per pixel of line length (from subtle slow shifts to rapid multi-rainbow bands along a single line).
+
+Hue Shift / Time Animation Toggle: Optionally animate the rainbow flowing continuously along already-drawn lines after they finish extending.
+
+Neon Glow Toggle: Apply a matching dynamic canvas shadowBlur and shadowColor to the growing tip of each line.
